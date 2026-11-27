@@ -1,7 +1,12 @@
+import subprocess
 import unittest
 from unittest.mock import patch
 
-from studipsync.task_scheduler import create_task_script, daily_task_is_enabled
+from studipsync.task_scheduler import (
+    _run_powershell,
+    create_task_script,
+    daily_task_is_enabled,
+)
 
 
 class CreateTaskScriptTests(unittest.TestCase):
@@ -47,6 +52,15 @@ class DailyTaskStatusTests(unittest.TestCase):
         run_powershell.return_value.stdout = "false\n"
 
         self.assertFalse(daily_task_is_enabled())
+
+    @patch("studipsync.task_scheduler.subprocess.run")
+    def test_powershell_runs_without_a_console_window(self, run):
+        _run_powershell("test")
+
+        self.assertEqual(
+            run.call_args.kwargs["creationflags"],
+            getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
 
 
 if __name__ == "__main__":

@@ -758,23 +758,32 @@ class StudIPSyncApp(ctk.CTk):
         threading.Thread(target=worker, daemon=True).start()
 
     def _load_schedule_state(self):
-        try:
-            enabled = daily_task_is_enabled()
-        except (OSError, subprocess.CalledProcessError) as error:
-            details = (
-                getattr(error, "stderr", None)
-                or getattr(error, "stdout", None)
-                or str(error)
-            )
-            messagebox.showerror("Automatik", details, parent=self)
-            self.schedule_toggle.configure(state="disabled")
-            return
-        self._set_schedule_state(enabled)
+        self.schedule_toggle.configure(state="disabled")
+
+        def worker():
+            try:
+                enabled = daily_task_is_enabled()
+            except (OSError, subprocess.CalledProcessError) as error:
+                details = (
+                    getattr(error, "stderr", None)
+                    or getattr(error, "stdout", None)
+                    or str(error)
+                )
+                self.event_queue.put(("schedule_state_error", details))
+            else:
+                self.event_queue.put(("schedule_state", enabled))
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _show_schedule_state_error(self, details):
+        messagebox.showerror("Automatik", details, parent=self)
+        self.schedule_toggle.configure(state="disabled")
 
     def _set_schedule_state(self, enabled):
         self.schedule_enabled.set(enabled)
         self.schedule_toggle.configure(
-            text="Aktiviert" if enabled else "Deaktiviert"
+            state="normal",
+            text="Aktiviert" if enabled else "Deaktiviert",
         )
 
     def _toggle_schedule(self):
@@ -849,6 +858,10 @@ class StudIPSyncApp(ctk.CTk):
                     )
                     if not success:
                         messagebox.showerror("Synchronisierung fehlgeschlagen", message, parent=self)
+                elif isinstance(event, tuple) and event[0] == "schedule_state":
+                    self._set_schedule_state(event[1])
+                elif isinstance(event, tuple) and event[0] == "schedule_state_error":
+                    self._show_schedule_state_error(event[1])
                 else:
                     self._append_log(event)
         except queue.Empty:
