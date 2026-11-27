@@ -1,4 +1,5 @@
-#define MyAppName "StudIPSync"
+#define MyAppName "Stud.IPSync"
+#define MyAppDirName "StudIPSync"
 #define MyAppVersion "1.0.0"
 #define MyAppPublisher "StudIPSync"
 #define MyAppExeName "StudIPSync.exe"
@@ -8,11 +9,11 @@ AppId={{1F659F15-98A9-45E4-A38B-57C943535C6E}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
-DefaultDirName={localappdata}\Programs\{#MyAppName}
+DefaultDirName={localappdata}\Programs\{#MyAppDirName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
-OutputBaseFilename={#MyAppName}-Setup-{#MyAppVersion}
+OutputBaseFilename={#MyAppDirName}-Setup-{#MyAppVersion}
 SetupIconFile={#SourcePath}\..\..\assets\studipsync.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 Compression=lzma2
