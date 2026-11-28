@@ -39,6 +39,9 @@ if (-not $innoCompilerPath) {
     if ($env:ProgramFiles) {
         $candidatePaths += Join-Path $env:ProgramFiles "Inno Setup 6\ISCC.exe"
     }
+    if ($env:LOCALAPPDATA) {
+        $candidatePaths += Join-Path $env:LOCALAPPDATA "Programs\Inno Setup 6\ISCC.exe"
+    }
     foreach ($candidatePath in $candidatePaths) {
         if (Test-Path $candidatePath) {
             $innoCompilerPath = $candidatePath
