@@ -34,4 +34,4 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; WorkingDi
 Filename: "{app}\{#MyAppExeName}"; Description: "{#MyAppName} starten"; Flags: postinstall nowait skipifsilent
 
 [UninstallRun]
-Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -NonInteractive -ExecutionPolicy Bypass -Command ""$task = Get-ScheduledTask -TaskName 'StudIPSync Daily' -ErrorAction SilentlyContinue; if ($task) {{ Unregister-ScheduledTask -TaskName 'StudIPSync Daily' -Confirm:$false }}"""; Flags: runhidden waituntilterminated
+Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -NonInteractive -ExecutionPolicy Bypass -Command ""$task = Get-ScheduledTask -TaskName 'StudIPSync Daily' -ErrorAction SilentlyContinue; if ($task) {{ Unregister-ScheduledTask -TaskName 'StudIPSync Daily' -Confirm:$false }}"""; Flags: runhidden waituntilterminated; RunOnceId: RemoveStudIPSyncDailyTask
