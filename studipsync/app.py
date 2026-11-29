@@ -137,8 +137,8 @@ class StudIPSyncApp(ctk.CTk):
     def __init__(self):
         super().__init__()
         self.title("Stud.IPSync")
-        self.geometry("800x480")
-        self.minsize(720, 440)
+        self.geometry("800x720")
+        self.minsize(720, 620)
         self.resizable(True, True)
         self.configure(fg_color=COLORS["background"])
         self._set_window_icon()
@@ -206,8 +206,8 @@ class StudIPSyncApp(ctk.CTk):
         self.content.grid_columnconfigure(1, weight=1, uniform="content")
         self.content.grid_rowconfigure(2, weight=1)
 
-        header = ctk.CTkFrame(self.content, fg_color="transparent", height=66)
-        header.grid(row=0, column=0, columnspan=2, sticky="ew", padx=32, pady=(18, 12))
+        header = ctk.CTkFrame(self.content, fg_color="transparent", height=78)
+        header.grid(row=0, column=0, columnspan=2, sticky="ew", padx=32, pady=(22, 14))
         header.grid_columnconfigure(1, weight=1)
         logo_path = Path(getattr(sys, "_MEIPASS", PROJECT_DIR)) / "assets" / "icon-64.png"
         self.logo_image = ctk.CTkImage(light_image=Image.open(logo_path), size=(38, 38))
@@ -292,14 +292,13 @@ class StudIPSyncApp(ctk.CTk):
             font=ctk.CTkFont(size=18, weight="bold"),
             text_color="white",
         )
-        self.status_label.grid(row=0, column=0, sticky="w", padx=22, pady=(14, 0))
+        self.status_label.grid(row=0, column=0, sticky="w", padx=22, pady=(18, 0))
         ctk.CTkLabel(
             self.status_card,
             text="Neue Kursdateien aus Stud.IP – automatisch in deinem Google Drive.",
             font=ctk.CTkFont(size=12),
             text_color="#c8d8cc",
-        ).grid(row=1, column=0, sticky="w", padx=22, pady=(0, 14))
-        self.status_card.grid_remove()
+        ).grid(row=1, column=0, sticky="w", padx=22, pady=(0, 18))
 
         self.folder_id = ""
         self.folder_name = ""
@@ -319,7 +318,7 @@ class StudIPSyncApp(ctk.CTk):
             columnspan=2,
             sticky="nsew",
             padx=32,
-            pady=(0, 16),
+            pady=(0, 24),
         )
         actions.grid_columnconfigure(0, weight=1)
         actions.grid_rowconfigure(3, weight=1)
@@ -389,7 +388,7 @@ class StudIPSyncApp(ctk.CTk):
             text_color=COLORS["ink"],
             font=ctk.CTkFont(family="Consolas", size=12),
             wrap="word",
-            height=84,
+            height=220,
             border_width=1,
             border_color=COLORS["line"],
         )
