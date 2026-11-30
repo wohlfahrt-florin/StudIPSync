@@ -16,17 +16,86 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body class="home">
-  <main class="minimal-main">
-    <div class="container hero-content">
-      <div class="brand brand-large"><img class="brand-mark" src="/assets/logo.svg" alt="">Stud.IPSync</div>
-      <h1><span>Stud.IP</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h22M19 8l8 8-8 8"/></svg><span>Google Drive</span></h1>
-      <p>Neue Kursdateien aus Stud.IP – automatisch in deinem Google Drive.</p>
-      <div class="actions">
-        <a class="button button-primary" href="https://github.com/wohlfahrtflorin-droid/StudIPSync/releases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
-        <a class="button button-secondary" href="https://github.com/wohlfahrtflorin-droid/StudIPSync"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.4 4 5 5 0 0 0 19.3.5S18.2.1 15 1.8a13.4 13.4 0 0 0-7 0C4.8.1 3.7.5 3.7.5A5 5 0 0 0 3.6 4a5.4 5.4 0 0 0-1.4 3.7c0 5.3 3.5 6.5 6.8 7A4.8 4.8 0 0 0 8 18v4M8 19c-3 .9-3-1.5-4-2"/></svg>GitHub</a>
+  <main class="home-main">
+    <section class="minimal-main">
+      <div class="container hero-content">
+        <div class="brand brand-large"><img class="brand-mark" src="/assets/logo.svg" alt="">Stud.IPSync</div>
+        <h1><span>Stud.IP</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h22M19 8l8 8-8 8"/></svg><span>Google Drive</span></h1>
+        <p>Neue Kursdateien aus Stud.IP – automatisch in deinem Google Drive.</p>
+        <div class="actions">
+          <a class="button button-primary" href="https://github.com/wohlfahrtflorin-droid/StudIPSync/releases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+          <a class="button button-secondary" href="https://github.com/wohlfahrtflorin-droid/StudIPSync"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.4 4 5 5 0 0 0 19.3.5S18.2.1 15 1.8a13.4 13.4 0 0 0-7 0C4.8.1 3.7.5 3.7.5A5 5 0 0 0 3.6 4a5.4 5.4 0 0 0-1.4 3.7c0 5.3 3.5 6.5 6.8 7A4.8 4.8 0 0 0 8 18v4M8 19c-3 .9-3-1.5-4-2"/></svg>GitHub</a>
+        </div>
       </div>
-    </div>
+    </section>
+    <section class="showcase-section" aria-labelledby="showcase-title">
+      <div class="container">
+        <div class="showcase-heading">
+          <p class="eyebrow">Ein Blick in die App</p>
+          <h2 id="showcase-title">Von Stud.IP direkt ins Drive.</h2>
+          <p>Kurse auswählen, Stud.IPSync synchronisiert neue Dateien und legt sie übersichtlich in Google Drive ab.</p>
+        </div>
+        <div class="gallery" data-gallery>
+          <div class="gallery-slides">
+            <figure class="gallery-slide">
+              <button class="gallery-image-button" type="button" data-gallery-open aria-label="App-Übersicht vergrößern">
+                <img src="/assets/screenshots/app-overview.webp" alt="Stud.IPSync mit Synchronisierungsbutton und täglichem Zeitplan" loading="lazy" decoding="async">
+                <span class="gallery-zoom">Vergrößern</span>
+              </button>
+              <figcaption class="gallery-caption"><strong>Automatisch synchronisieren</strong><span>Den nächsten Lauf starten oder den täglichen Zeitplan festlegen.</span></figcaption>
+            </figure>
+            <figure class="gallery-slide" hidden>
+              <button class="gallery-image-button" type="button" data-gallery-open aria-label="Stud.IP-Kursübersicht vergrößern">
+                <img src="/assets/screenshots/studip-courses.webp" alt="Kursübersicht in Stud.IP mit Veranstaltungen des aktuellen Semesters" loading="lazy" decoding="async">
+                <span class="gallery-zoom">Vergrößern</span>
+              </button>
+              <figcaption class="gallery-caption"><strong>Deine Stud.IP-Kurse</strong><span>Wähle die Veranstaltungen aus, deren Dateien synchronisiert werden sollen.</span></figcaption>
+            </figure>
+            <figure class="gallery-slide" hidden>
+              <button class="gallery-image-button" type="button" data-gallery-open aria-label="Google-Drive-Ordner vergrößern">
+                <img src="/assets/screenshots/drive-folders.webp" alt="Google-Drive-Ordner mit den synchronisierten Kursdateien" loading="lazy" decoding="async">
+                <span class="gallery-zoom">Vergrößern</span>
+              </button>
+              <figcaption class="gallery-caption"><strong>Alles ordentlich abgelegt</strong><span>Für die ausgewählten Kurse werden die passenden Ordner in Google Drive angelegt.</span></figcaption>
+            </figure>
+          </div>
+          <div class="gallery-controls" data-gallery-controls hidden>
+            <button class="gallery-arrow" type="button" data-gallery-prev aria-label="Vorheriger Screenshot">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <div class="gallery-dots" role="group" aria-label="Screenshot auswählen">
+              <button class="gallery-dot" type="button" data-gallery-dot aria-label="Screenshot 1 anzeigen" aria-current="true"></button>
+              <button class="gallery-dot" type="button" data-gallery-dot aria-label="Screenshot 2 anzeigen"></button>
+              <button class="gallery-dot" type="button" data-gallery-dot aria-label="Screenshot 3 anzeigen"></button>
+            </div>
+            <p class="gallery-status" data-gallery-status aria-live="polite" aria-atomic="true">1 von 3</p>
+            <button class="gallery-arrow" type="button" data-gallery-next aria-label="Nächster Screenshot">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+  <dialog class="gallery-lightbox" data-gallery-dialog aria-label="Screenshot in vergrößerter Ansicht">
+    <button class="lightbox-close" type="button" data-gallery-close aria-label="Schließen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
+    </button>
+    <figure class="lightbox-content">
+      <img data-lightbox-image alt="">
+      <figcaption data-lightbox-caption></figcaption>
+    </figure>
+    <div class="lightbox-controls">
+      <button class="gallery-arrow" type="button" data-lightbox-prev aria-label="Vorheriger Screenshot">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <p class="gallery-status" data-lightbox-status aria-live="polite" aria-atomic="true"></p>
+      <button class="gallery-arrow" type="button" data-lightbox-next aria-label="Nächster Screenshot">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+  </dialog>
   <footer class="site-footer home-footer"><div class="container footer-bottom"><span>© 2026 Stud.IPSync</span><span class="footer-links"><a href="/datenschutz.html">Datenschutz</a><a href="/impressum.html">Impressum</a></span></div></footer>
+  <script src="/gallery.js" defer></script>
 </body>
 </html>
