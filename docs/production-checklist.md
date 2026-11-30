@@ -24,7 +24,7 @@
 - [ ] Inno Setup 6 installieren und `ISCC.exe` zum `PATH` hinzufügen oder am
       Standardinstallationsort installieren.
 - [ ] `packaging/windows/build_windows.ps1` ausführen; es erzeugt die EXE und
-      `dist/StudIPSync-Setup-1.0.0.exe`.
+      `dist/StudIPSync-Setup-1.0.1.exe`.
 - [ ] Den Installer auf einem zweiten Windows-PC installieren, starten und
       über Windows **Installierte Apps** wieder deinstallieren.
 - [ ] Prüfen, dass ein zweites Windows-Konto sich mit einem eigenen Google-

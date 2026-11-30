@@ -1,6 +1,6 @@
 #define MyAppName "Stud.IPSync"
 #define MyAppDirName "StudIPSync"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.0.1"
 #define MyAppPublisher "StudIPSync"
 #define MyAppExeName "StudIPSync.exe"
 

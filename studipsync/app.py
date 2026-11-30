@@ -15,6 +15,7 @@ from dotenv import dotenv_values, set_key
 from PIL import Image
 from tkinter import BooleanVar, messagebox
 
+from . import __version__
 from .app_paths import PROJECT_DIR, bundled_credentials_path, clear_user_data, data_dir
 from .drive_client import pick_drive_folder
 from .sync import synchronize
@@ -22,6 +23,7 @@ from .task_scheduler import create_daily_task, daily_task_is_enabled, delete_dai
 
 
 APP_NAME = "Stud.IPSync"
+APP_VERSION = __version__
 COLORS = {
     "background": "#f7f8f5",
     "surface": "#ffffff",
@@ -136,9 +138,10 @@ class StudIPSyncApp(ctk.CTk):
 
     def __init__(self):
         super().__init__()
-        self.title("Stud.IPSync")
-        self.geometry("800x720")
-        self.minsize(720, 620)
+        self.title(f"{APP_NAME} v{APP_VERSION}")
+        self.geometry("800x680")
+        self.minsize(720, 560)
+        self.maxsize(800, 680)
         self.resizable(True, True)
         self.configure(fg_color=COLORS["background"])
         self._set_window_icon()
@@ -157,18 +160,18 @@ class StudIPSyncApp(ctk.CTk):
         self._load_configuration()
         self._load_schedule_state()
         self.after_idle(self._center_window)
-        self._show_page("account" if self.needs_setup else "overview")
+        self._show_page("overview")
         self.after(150, self._process_events)
 
     def _center_window(self, window=None):
         """Center a window on the usable screen area."""
         target = window or self
         target.update_idletasks()
-        width = max(target.winfo_width(), target.minsize()[0])
-        height = max(target.winfo_height(), target.minsize()[1])
         work_left, work_top = 0, 0
-        work_right = self.winfo_screenwidth()
-        work_bottom = self.winfo_screenheight()
+        work_right = target.winfo_screenwidth()
+        work_bottom = target.winfo_screenheight()
+        window_scaling = 1
+        native_work_area = None
 
         if sys.platform == "win32":
             class Rect(ctypes.Structure):
@@ -183,11 +186,44 @@ class StudIPSyncApp(ctk.CTk):
             if ctypes.windll.user32.SystemParametersInfoW(
                 0x0030, 0, ctypes.byref(rect), 0
             ):
-                work_left, work_top = rect.left, rect.top
-                work_right, work_bottom = rect.right, rect.bottom
+                window_scaling = target._get_window_scaling()
+                native_work_area = (
+                    rect.left,
+                    rect.top,
+                    rect.right,
+                    rect.bottom,
+                )
+                work_left = round(rect.left / window_scaling)
+                work_top = round(rect.top / window_scaling)
+                work_right = round(rect.right / window_scaling)
+                work_bottom = round(rect.bottom / window_scaling)
 
-        x = work_left + max(0, (work_right - work_left - width) // 2)
-        y = work_top + max(0, (work_bottom - work_top - height) // 2)
+        work_width = work_right - work_left
+        work_height = work_bottom - work_top
+        max_width = max(1, min(800, work_width - 32))
+        max_height = max(1, min(680, work_height - 64))
+        min_width = min(720, max_width)
+        min_height = min(560, max_height)
+        target.minsize(min_width, min_height)
+        target.maxsize(max_width, max_height)
+
+        width = min(
+            max(round(target.winfo_width() / window_scaling), min_width),
+            max_width,
+        )
+        height = min(
+            max(round(target.winfo_height() / window_scaling), min_height),
+            max_height,
+        )
+        if native_work_area:
+            left, top, right, bottom = native_work_area
+            outer_width = round((width + 16) * window_scaling)
+            outer_height = round((height + 40) * window_scaling)
+            x = left + max(0, (right - left - outer_width) // 2)
+            y = top + max(0, (bottom - top - outer_height) // 2)
+        else:
+            x = work_left + max(0, (work_width - width) // 2)
+            y = work_top + max(0, (work_height - height) // 2)
         target.geometry(f"{width}x{height}+{x}+{y}")
 
     def _set_window_icon(self, window=None):
