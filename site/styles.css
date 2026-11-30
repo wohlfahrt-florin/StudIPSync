@@ -12,7 +12,7 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.8; strok
 .minimal-main { display: flex; min-height: min(278px, calc(36svh - 8px)); align-items: center; }
 .hero-content h1 { display: flex; align-items: center; gap: clamp(10px, 1.3vw, 18px); margin: 0; font-size: clamp(2.5rem, 5.6vw, 5.2rem); font-weight: 760; line-height: 1; letter-spacing: -.055em; }
 .hero-content h1 svg { width: clamp(36px, 4.6vw, 60px); flex: 0 0 auto; color: var(--green); stroke-width: 1.35; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(32px, 3.2vw, 44px); }
 .button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 10px; padding: 0 16px; border: 1px solid var(--green); border-radius: 10px; font-size: .8rem; font-weight: 750; text-decoration: none; transition: background .2s ease, border-color .2s ease, color .2s ease; }
 .button svg { width: 17px; }
 .button-primary { color: #fff; background: var(--green); }
