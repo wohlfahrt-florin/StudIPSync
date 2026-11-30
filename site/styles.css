@@ -9,7 +9,7 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.8; strok
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 1.08rem; font-weight: 800; letter-spacing: -.035em; }
 .brand-mark { display: block; width: 34px; height: 34px; border-radius: 10px; }
 .home-main { flex: 1 0 auto; }
-.minimal-main { display: flex; min-height: min(278px, calc(36svh - 8px)); align-items: center; }
+.minimal-main { display: flex; min-height: min(220px, calc(29svh - 10px)); align-items: center; }
 .hero-content h1 { display: flex; align-items: center; gap: clamp(10px, 1.3vw, 18px); margin: 0; font-size: clamp(2.5rem, 5.6vw, 5.2rem); font-weight: 760; line-height: 1; letter-spacing: -.055em; }
 .hero-content h1 svg { width: clamp(36px, 4.6vw, 60px); flex: 0 0 auto; color: var(--green); stroke-width: 1.35; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(32px, 3.2vw, 44px); }
@@ -31,7 +31,7 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.8; strok
 .nav .brand { text-decoration: none; }
 .legal-header-link { color: #405047; font-size: .86rem; font-weight: 700; text-decoration: none; }
 .section { padding: 88px 0; }
-.showcase-section { padding: 30px 0 34px; background: #eef2ee; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
+.showcase-section { padding: 20px 0 24px; background: #eef2ee; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
 .gallery { max-width: 1120px; margin: 0 auto; }
 .gallery-slides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
 .gallery-slide { min-width: 0; margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
