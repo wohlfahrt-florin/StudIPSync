@@ -141,10 +141,12 @@ class StudIPSyncApp(ctk.CTk):
         self.title(f"{APP_NAME} v{APP_VERSION}")
         self.geometry("800x680")
         self.minsize(720, 560)
-        self.maxsize(800, 680)
         self.resizable(True, True)
         self.configure(fg_color=COLORS["background"])
         self._set_window_icon()
+        self._fullscreen_enabled = False
+        self.bind("<F11>", self._toggle_fullscreen)
+        self.bind("<Escape>", self._exit_fullscreen)
         self.event_queue = queue.Queue()
         self.is_syncing = False
         self.schedule_enabled = BooleanVar(value=False)
@@ -200,8 +202,8 @@ class StudIPSyncApp(ctk.CTk):
 
         work_width = work_right - work_left
         work_height = work_bottom - work_top
-        max_width = max(1, min(800, work_width - 32))
-        max_height = max(1, min(680, work_height - 64))
+        max_width = max(1, work_width)
+        max_height = max(1, work_height)
         min_width = min(720, max_width)
         min_height = min(560, max_height)
         target.minsize(min_width, min_height)
@@ -235,6 +237,20 @@ class StudIPSyncApp(ctk.CTk):
                 (window or self).iconbitmap(str(icon_path))
             except Exception:
                 pass
+
+    def _toggle_fullscreen(self, _event=None):
+        """Toggle native fullscreen with F11."""
+        self._fullscreen_enabled = not self._fullscreen_enabled
+        self.attributes("-fullscreen", self._fullscreen_enabled)
+        return "break"
+
+    def _exit_fullscreen(self, _event=None):
+        """Leave native fullscreen with Escape."""
+        if self._fullscreen_enabled:
+            self._fullscreen_enabled = False
+            self.attributes("-fullscreen", False)
+            return "break"
+        return None
 
     def _build_ui(self):
         self.grid_columnconfigure(0, weight=1)
